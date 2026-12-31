@@ -1,43 +1,35 @@
 # Meenu Agarwal
 
-![Meenu Agarwal Logo](frontend/src/assets/Images/transparentLogo.png)
+The website of a study-abroad counselor in Ahmedabad, India. Families read about her work, book a session and pay for counseling.
 
-## Empowering Educational Journeys Worldwide
+**[meenuagarwal.in](https://www.meenuagarwal.in)**
 
-Meenu Agarwal is a premier educational consulting service dedicated to helping students navigate the complex process of studying abroad. Our modern, responsive web platform serves as both an informational resource and a direct connection to our expert consultancy services.
+![The home page](docs/home.png)
 
-## What Sets Us Apart
+## Taking payments safely
 
-### Personalized Guidance
-We believe every student's journey is unique. Our approach focuses on understanding individual goals, strengths, and aspirations to provide tailored guidance that maximizes success.
+Payments go through Razorpay. The browser is never trusted to say that someone has paid:
 
-### Comprehensive Support
-From university selection and application preparation to visa guidance and pre-departure orientation, we offer end-to-end support throughout the entire study abroad process.
+- **The server sets the price.** The browser can't send an amount, so it can't change one.
+- **Every payment is checked twice.** The server verifies Razorpay's signature, then asks Razorpay directly whether the order was paid, for the right amount.
+- **Closing the tab is fine.** Razorpay also notifies the server itself, so a payment still counts if the customer leaves the page early.
+- **Repeats and late messages do no harm.** Each notification is recorded once, and an order marked paid can never go back to failed.
 
-### Proven Success
-Our track record speaks for itself. With hundreds of students successfully placed in prestigious universities across the globe, we've built a reputation for excellence and reliability.
+No card or bank details touch this code. Razorpay handles those.
 
-## Our Digital Experience
+The code is in [`frontend/api`](frontend/api), with tests beside it.
 
-### Modern & Responsive Design
-Our website features a clean, intuitive interface that adapts seamlessly across all devices, ensuring information accessibility whether you're on a desktop, tablet, or smartphone.
+## Built with
 
-### Interactive Elements
-Engaging components like testimonials from successful students, comprehensive FAQs, and easy navigation enhance the user experience and provide valuable insights.
+React, Vite, Tailwind CSS, serverless functions on Vercel, PostgreSQL (Neon), Razorpay and Cal.com for bookings.
 
-### Direct Communication
-Multiple contact channels, including a user-friendly form, direct email, phone options, and an interactive map to our physical location, ensure that assistance is always just a click away.
+## Run it
 
-## Technology Stack
+```sh
+cd frontend
+npm install
+npm run dev
+npm test
+```
 
-Built with modern web technologies:
-- React.js for dynamic, component-based UI
-- TailwindCSS for responsive, utility-first styling
-- React Router for seamless navigation
-- Modern JavaScript (ES6+) features
-
-## Join Our Global Network
-
-Whether you're dreaming of studying in the UK, USA, Canada, Australia, or beyond, Meenu Agarwal is your trusted partner in turning educational aspirations into reality.
-
-*Your global education journey begins with us.*
+Payments also need the keys listed in [`frontend/.env.example`](frontend/.env.example). [`frontend/PAYMENTS_SETUP.md`](frontend/PAYMENTS_SETUP.md) has the full setup.
